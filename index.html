@@ -342,9 +342,9 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <p class="eyebrow">How it works</p>
     <h2>Booking takes three steps</h2>
     <ol class="steps">
-      <li><i>1</i><div><b>Choose a sitter</b><span>Filter by district and service, read the profile, check the price per visit or night.</span></div></li>
+      <li><i>1</i><div><b>Choose a sitter</b><span>Tell us what you need and add it to your cart. We assign a sitter based on availability, and you can read the sitter’s profile.</span></div></li>
       <li><i>2</i><div><b>Meet first, for free</b><span>Your sitter comes for a short meet-and-greet so your cat and you both feel comfortable.</span></div></li>
-      <li><i>3</i><div><b>Relax while you are away</b><span>Get a photo and short note after every visit. Message your sitter any time.</span></div></li>
+      <li><i>3</i><div><b>Relax while you are away</b><span>Get a photo and short note after every visit. Message us any time on WhatsApp or Telegram.</span></div></li>
     </ol>
   </section>
 
@@ -374,7 +374,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
         <li><span>Photo and video updates for add-on care too.</span></li>
       </ul>
     </div>
-    <p class="note">Strike-through prices are the usual prices booked separately. Prices are samples to replace with your own. Rates can change by area and by number of cats.</p>
+    <p class="note">Strike-through prices are the usual prices booked separately. Rates can change by area and by number of cats.</p>
     <div><a class="btn alt" href="https://wa.me/60133850117?text=Hi%20Pet%20Nanny%2C%20I%27d%20like%20to%20book%20add-on%20care%20(cage%20clean%2C%20bath%2C%20ears%20or%20nails)." target="_blank" rel="noopener">Book add-on care</a></div>
   </section>
 
@@ -471,7 +471,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
         <li><span><b>Not included:</b> litter and food (paid at cost, delivery from RM25), vet and transport fees, travel beyond 5 km from your sitter (RM1 per km, round trip), and a third cat or more, which we price with you first.</span></li>
       </ul>
     </div>
-    <p class="note">Plan names, prices and terms are samples to replace with your own.</p>
+    <p class="note">Plan prices are for one cat. We confirm dates with you before your plan starts.</p>
     <div><a class="btn" href="https://wa.me/60133850117?text=Hi%20Pet%20Nanny%2C%20I%27d%20like%20to%20ask%20about%20a%20monthly%20plan." target="_blank" rel="noopener">Ask about a plan</a></div>
   </section>
 
@@ -778,7 +778,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     window.PLAN_PRICE=function(n){return PL[n].p};
     window.PLAN_LEN=function(n){return PL[n].len};
     [].slice.call(document.querySelectorAll("[data-pp]")).forEach(function(e){var d=PL[e.dataset.pp];
-      e.innerHTML='<s class="was">RM'+d.u+'</s> <span class="big2">RM'+d.p+'</span> <small>for '+d.len+'</small>'+(d.mo>1?'<br><small>about RM'+Math.round(d.p/d.mo)+' a month</small>':'')+'<br><span class="save2">You save RM'+(d.u-d.p)+'</span>'});
+      e.innerHTML='<s class="was">RM'+d.u.toLocaleString("en-US")+'</s> <span class="big2">RM'+d.p+'</span> <small>for '+d.len+'</small>'+(d.mo>1?'<br><small>about RM'+Math.round(d.p/d.mo)+' a month</small>':'')+'<br><span class="save2">You save RM'+(d.u-d.p)+'</span>'});
   })();
 
   (function(){
