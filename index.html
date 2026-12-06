@@ -1,4 +1,4 @@
-<title>Pet Nanny Johor</title><meta name="claude:viewport-fit-sides" content="">
+<!doctype html><html lang="en"><head><title>Pet Nanny Johor</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Pet Nanny: trusted cat and small-pet sitters in Johor Bahru. Home visits from RM35, monthly plans, photo and video updates."><meta property="og:title" content="Pet Nanny Johor"><meta property="og:description" content="Home visits for your cat from RM35, monthly plans and sitters who send photo and video updates."><meta property="og:type" content="website"><meta name="theme-color" content="#FFFBF4"><style>html,body{margin:0}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 /* Layout: sticky brand bar, hero with sitter search, filtered sitter cards, how it works, trust, join sitters, Johor districts */
@@ -139,6 +139,7 @@ section>p,.hero>p{max-width:72ch}
 @media(min-width:1200px){.wrap{max-width:1180px}}
 .areas li.soon{color:var(--muted);border-style:dashed}
 footer{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px}
+footer a{display:inline-block;padding:9px 6px;margin:-9px -2px}
 footer b{font-family:var(--display);color:var(--fg)}
 .card.feature{border:2px solid var(--blue)}
 .tag{align-self:flex-start;font:700 .72rem var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#2a2200;padding:3px 10px;border-radius:999px}
@@ -213,7 +214,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
 .res{margin-top:14px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface)}
 .res.ok{border-color:var(--blue)}.res.no{border-color:var(--hib)}
 .res b{display:block;margin-bottom:4px}
-</style>
+</style></head><body>
 
 <div class="wrap">
   <div class="stick">
@@ -1088,4 +1089,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
   if(cf)cf.addEventListener("submit",function(e){e.preventDefault();check(cf.elements.id.value)});
   try{var q=new URLSearchParams(location.search).get("sitter");if(q&&cf){cf.elements.id.value=q;check(q);document.getElementById("check").scrollIntoView()}}catch(e){}
 })();
+
+(function(){var tl=document.querySelector('.tabs');if(!tl)return;tl.addEventListener("keydown",function(e){var k=e.key;if(["ArrowRight","ArrowLeft","Home","End"].indexOf(k)<0)return;var b=[].slice.call(tl.querySelectorAll("button")),i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();var n=k==="Home"?0:k==="End"?b.length-1:(i+(k==="ArrowRight"?1:-1)+b.length)%b.length;b[n].focus();b[n].click()})})();
 </script>
+</body></html>
