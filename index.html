@@ -779,7 +779,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     window.PLAN_PRICE=function(n){return PL[n].p};window.PLAN_V=function(n){return PL[n].v};
     window.PLAN_LEN=function(n){return PL[n].len};
     [].slice.call(document.querySelectorAll("[data-pp]")).forEach(function(e){var d=PL[e.dataset.pp];
-      e.innerHTML='<s class="was">RM'+d.u.toLocaleString("en-US")+'</s> <span class="big2">RM'+d.p.toLocaleString("en-US")+'</span> <small>for '+d.len+'</small>'+(d.mo>1?'<br><small>about RM'+Math.round(d.p/d.mo)+' a month</small>':'')+'<br><span class="save2">You save RM'+(d.u-d.p)+'</span>'});
+      e.innerHTML='<s class="was">RM'+d.u.toLocaleString("en-US")+'</s> <span class="big2">RM'+d.p.toLocaleString("en-US")+'</span> <small>for '+d.len+'</small>'+(d.mo>1?'<br><small>about RM'+Math.round(d.p/d.mo)+' a month</small>':'')+'<br><small>Visits work out to RM'+Math.round((d.p-110*d.mo)/d.v)+' each, with the care package and cat area clean included</small><br><span class="save2">You save RM'+(d.u-d.p)+'</span>'});
   })();
 
   (function(){
