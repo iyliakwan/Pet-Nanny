@@ -97,6 +97,7 @@ section{display:flex;flex-direction:column;gap:20px}
 .posterwrap{max-width:420px;margin:0 auto;width:100%}.poster{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(31,45,43,.18))}
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%230B6A64' opacity='.05'%3E%3Cg transform='translate(40 40) rotate(-12)'%3E%3Ccircle cx='30' cy='34' r='24'/%3E%3Cpath d='M8 24 L10 -2 L28 12Z M52 24 L50 -2 L32 12Z'/%3E%3C/g%3E%3Cg transform='translate(200 30) rotate(10)'%3E%3Cellipse cx='30' cy='34' rx='22' ry='24'/%3E%3Cellipse cx='6' cy='30' rx='9' ry='20'/%3E%3Cellipse cx='54' cy='30' rx='9' ry='20'/%3E%3C/g%3E%3Cg transform='translate(120 140) rotate(8)'%3E%3Cellipse cx='24' cy='36' rx='13' ry='16' transform='rotate(0 24 36)'/%3E%3Cellipse cx='22' cy='6' rx='6' ry='20' transform='rotate(-8 22 6)'/%3E%3Cellipse cx='38' cy='8' rx='6' ry='20' transform='rotate(8 38 8)'/%3E%3C/g%3E%3Cg transform='translate(250 190) rotate(-8)'%3E%3Ccircle cx='28' cy='38' r='22'/%3E%3Cpath d='M8 26 L10 2 L26 14Z M48 26 L46 2 L30 14Z'/%3E%3C/g%3E%3Cg transform='translate(20 220) rotate(14)'%3E%3Cellipse cx='30' cy='38' rx='22' ry='24'/%3E%3Cellipse cx='6' cy='34' rx='9' ry='20'/%3E%3Cellipse cx='54' cy='34' rx='9' ry='20'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23FF7A1A' opacity='.07'%3E%3Cg transform='translate(150 20) rotate(-20)'%3E%3Cellipse cx='14' cy='22' rx='11' ry='9'/%3E%3Ccircle cx='3' cy='10' r='4'/%3E%3Ccircle cx='11' cy='4' r='4'/%3E%3Ccircle cx='20' cy='4' r='4'/%3E%3Ccircle cx='27' cy='10' r='4'/%3E%3C/g%3E%3Cg transform='translate(60 130) rotate(18)'%3E%3Cellipse cx='14' cy='22' rx='11' ry='9'/%3E%3Ccircle cx='3' cy='10' r='4'/%3E%3Ccircle cx='11' cy='4' r='4'/%3E%3Ccircle cx='20' cy='4' r='4'/%3E%3Ccircle cx='27' cy='10' r='4'/%3E%3C/g%3E%3Cg transform='translate(240 110) rotate(-14)'%3E%3Cellipse cx='14' cy='22' rx='11' ry='9'/%3E%3Ccircle cx='3' cy='10' r='4'/%3E%3Ccircle cx='11' cy='4' r='4'/%3E%3Ccircle cx='20' cy='4' r='4'/%3E%3Ccircle cx='27' cy='10' r='4'/%3E%3C/g%3E%3Cg transform='translate(150 260) rotate(12)'%3E%3Cellipse cx='14' cy='22' rx='11' ry='9'/%3E%3Ccircle cx='3' cy='10' r='4'/%3E%3Ccircle cx='11' cy='4' r='4'/%3E%3Ccircle cx='20' cy='4' r='4'/%3E%3Ccircle cx='27' cy='10' r='4'/%3E%3C/g%3E%3Cg transform='translate(90 250) rotate(-30)'%3E%3Crect x='4' y='8' width='44' height='8' rx='4'/%3E%3Ccircle cx='6' cy='8' r='6'/%3E%3Ccircle cx='6' cy='16' r='6'/%3E%3Ccircle cx='46' cy='8' r='6'/%3E%3Ccircle cx='46' cy='16' r='6'/%3E%3C/g%3E%3Cg transform='translate(270 280) rotate(25)'%3E%3Crect x='4' y='8' width='44' height='8' rx='4'/%3E%3Ccircle cx='6' cy='8' r='6'/%3E%3Ccircle cx='6' cy='16' r='6'/%3E%3Ccircle cx='46' cy='8' r='6'/%3E%3Ccircle cx='46' cy='16' r='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:320px 320px;background-repeat:repeat}
 @media(max-width:600px){body{background-size:240px 240px}}
+@media(max-width:899px){.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}}
 .barlinks{display:flex;gap:8px;align-items:center}.btn.ghost{background:transparent;color:var(--teal,#0B6A64);border:1.5px solid currentColor}
 @media(max-width:520px){.bar .barlinks .btn{display:inline-flex}.bar .btn.ghost{display:none}}
 
@@ -230,7 +231,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" data-t="home">Home</button>
     <button type="button" role="tab" data-t="prices">Prices and add-ons</button>
-    <button type="button" role="tab" data-t="plans">M plans</button>
+    <button type="button" role="tab" data-t="plans">Monthly</button>
     <button type="button" role="tab" data-t="sitters">Sitters and join us</button>
     <button type="button" role="tab" data-t="safety">Trust and safety</button>
     <button type="button" role="tab" data-t="why">Why Pet Nanny</button>
@@ -268,6 +269,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <div class="card"><ul class="ticks">
       <li><span><b>Two visits a day:</b> <span class="amt" data-rm="65">RM65</span> a day for up to 3 cats.</span></li>
       <li><span><b>2 cats:</b> RM45 a day. <b>3 or more cats:</b> we confirm the price with you.</span></li>
+      <li><span><b>Senior sitters:</b> prices above are our standard rate. A senior or very experienced sitter can be up to RM45 a visit. We tell you before you pay, and we assign sitters by availability.</span></li>
       <li><span><b>Boarding at the sitter's home:</b> coming soon.</span></li>
     </ul></div>
     <div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" id="spWa" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a><a class="btn tg" id="spTg" href="https://t.me/+60133850117" target="_blank" rel="noopener">Message us on Telegram</a></div>
@@ -669,13 +671,9 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
   <section data-tab="sitters" id="check">
     <p class="eyebrow">Check your sitter</p>
     <h2>Is this person really one of ours?</h2>
-    <p>Every Pet Nanny sitter has an ID number like PN-0001 on their ID card and QR code. Type it here before you open the door.</p>
-    <form class="form2" id="checkForm">
-      <label>Sitter ID<input name="id" placeholder="PN-0001" autocapitalize="characters" required></label>
-      <button class="btn" type="submit" style="align-self:end">Check</button>
-    </form>
-    <div class="res" id="checkRes" role="status" aria-live="polite" hidden></div>
-    <p class="note">The sitters in this check are sample entries until we launch. If the ID is not found, do not let the person in and message us on WhatsApp.</p>
+    <p>Before you open the door, check the sitter's Pet Nanny ID card and compare the photo. You can also message us and we will confirm who is coming to your home.</p>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/60133850117?text=Hi%20Pet%20Nanny%2C%20please%20confirm%20my%20sitter." target="_blank" rel="noopener">Confirm on WhatsApp</a><a class="btn tg" href="https://t.me/+60133850117" target="_blank" rel="noopener">Confirm on Telegram</a></div>
+    <p class="note">If you are not sure about the person at your door, do not let them in and message us.</p>
   </section>
 
   <section data-tab="home">
@@ -766,6 +764,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <div class="ctot"><span>Total</span><span id="cartTotal">RM0</span></div>
     <p class="note"><b>How it works:</b> check out to send us your order, we give you a QR code to confirm payment, then we confirm your booking by message or call. Questions? Message us any time.</p>
     <button type="button" class="btn" id="cartInv">Check out and get invoice</button>
+    <p class="note" style="margin:0;text-align:center">You pay after checkout. We send you a QR code to pay.</p>
     <a class="btn" id="cartWa" style="display:none" href="#" target="_blank" rel="noopener">Check out on WhatsApp</a>
     <a class="btn tg" id="cartTg" style="display:none" href="https://t.me/+60133850117" target="_blank" rel="noopener">Check out on Telegram</a>
     <button type="button" class="btn alt" id="cartClear">Clear all</button>
@@ -1091,5 +1090,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
 })();
 
 (function(){var tl=document.querySelector('.tabs');if(!tl)return;tl.addEventListener("keydown",function(e){var k=e.key;if(["ArrowRight","ArrowLeft","Home","End"].indexOf(k)<0)return;var b=[].slice.call(tl.querySelectorAll("button")),i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();var n=k==="Home"?0:k==="End"?b.length-1:(i+(k==="ArrowRight"?1:-1)+b.length)%b.length;b[n].focus();b[n].click()})})();
+
+(function(){var tl=document.querySelector('.tabs');if(!tl)return;function u(){tl.classList.toggle("more",tl.scrollLeft+tl.clientWidth<tl.scrollWidth-6)}tl.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);setTimeout(u,50);setTimeout(u,400)})();
 </script>
 </body></html>
