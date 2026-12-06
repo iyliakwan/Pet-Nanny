@@ -460,7 +460,8 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <div class="card plan">
       <h3>Plan details</h3>
       <ul class="ticks">
-        <li><span>Prices are for one cat. A second cat on the same plan is 30% off.</span></li>
+        <li><span>Prices are for one cat. Each extra cat on the same plan is +RM10 per visit (+RM90 on Comel, +RM180 on Manja, +RM270 on Raja).</span></li>
+        <li><span>The % off on extra sitting and add-ons applies to usual prices. It does not stack with promo prices.</span></li>
         <li><span>Comel lasts 1 month, Manja lasts 2 months and Raja lasts 3 months. You pay once for the whole plan.</span></li>
         <li><span>Use your home visits on the days you choose within the plan. Book at least 2 days ahead.</span></li>
         <li><span>Pause the plan when you travel, and cancel with 7 days' notice before your next period.</span></li>
@@ -774,11 +775,11 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
 
 <script>
   (function(){
-    var PL={Comel:{u:445,p:339,len:"1 month",mo:1},Manja:{u:890,p:649,len:"2 months",mo:2},Raja:{u:1335,p:929,len:"3 months",mo:3}};
-    window.PLAN_PRICE=function(n){return PL[n].p};
+    var PL={Comel:{u:445,p:371,len:"1 month",mo:1,v:9},Manja:{u:890,p:724,len:"2 months",mo:2,v:18},Raja:{u:1335,p:1059,len:"3 months",mo:3,v:27}};
+    window.PLAN_PRICE=function(n){return PL[n].p};window.PLAN_V=function(n){return PL[n].v};
     window.PLAN_LEN=function(n){return PL[n].len};
     [].slice.call(document.querySelectorAll("[data-pp]")).forEach(function(e){var d=PL[e.dataset.pp];
-      e.innerHTML='<s class="was">RM'+d.u.toLocaleString("en-US")+'</s> <span class="big2">RM'+d.p+'</span> <small>for '+d.len+'</small>'+(d.mo>1?'<br><small>about RM'+Math.round(d.p/d.mo)+' a month</small>':'')+'<br><span class="save2">You save RM'+(d.u-d.p)+'</span>'});
+      e.innerHTML='<s class="was">RM'+d.u.toLocaleString("en-US")+'</s> <span class="big2">RM'+d.p.toLocaleString("en-US")+'</span> <small>for '+d.len+'</small>'+(d.mo>1?'<br><small>about RM'+Math.round(d.p/d.mo)+' a month</small>':'')+'<br><span class="save2">You save RM'+(d.u-d.p)+'</span>'});
   })();
 
   (function(){
@@ -810,7 +811,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
       "Bath and blow-dry":{p:60,u:"cat"},"Ear cleaning":{p:10,u:"cat"},"Nail clipping":{p:10,u:"cat"},
       "Brushing and de-shedding":{p:10,u:"cat"},"Medication":{p:5,u:"visit"},"Vet trip escort":{p:60,u:"trip",from:1},
       "Tidy Cat Package":{p:50,x:10,u:"cat"},"Full care package":{p:80,u:"cat"},"Starter kit and supplies":{p:25,u:"delivery",from:1},
-      "Comel":{p:339,u:"cat",plan:1},"Manja":{p:649,u:"cat",plan:1},"Raja":{p:929,u:"cat",plan:1}
+      "Comel":{p:371,u:"cat",plan:1},"Manja":{p:724,u:"cat",plan:1},"Raja":{p:1059,u:"cat",plan:1}
     };
     var cart=[];try{cart=JSON.parse(sessionStorage.getItem("pn-cart")||"[]")||[]}catch(e){cart=[]}
     function save(){try{sessionStorage.setItem("pn-cart",JSON.stringify(cart))}catch(e){}}
@@ -818,14 +819,14 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
       if(it.don)return it.don;if(it.sit)return it.sit.total;
       var d=ITEMS[it.n];if(!d)return 0;var q=it.q;
       if(d.x)return d.p+d.x*(q-1);
-      if(d.plan)return Math.round(window.PLAN_PRICE(it.n)*(1+0.7*(q-1)));
+      if(d.plan)return window.PLAN_PRICE(it.n)+10*window.PLAN_V(it.n)*(q-1);
       return d.p*q;
     }
     function sub(it){
       if(it.don)return "On top of what we already give";
       if(it.sit)return it.sit.desc;var d=ITEMS[it.n];
       if(d.x)return "RM"+d.p+" for 1 cat, +RM"+d.x+" each extra cat";
-      if(d.plan)return window.PLAN_LEN(it.n)+", 2nd cat and more 30% off";
+      if(d.plan)return window.PLAN_LEN(it.n)+", each extra cat +RM10 per visit";
       return (d.from?"from ":"")+"RM"+d.p+" per "+d.u;
     }
     function qlabel(it){var d=ITEMS[it.n];var u=d.u;return it.q+" "+(u==="cat"?(it.q>1?"cats":"cat"):(it.q>1?(u==="box"?"boxes":u+"s"):u))}
