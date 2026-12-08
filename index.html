@@ -100,6 +100,28 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 @media(max-width:899px){.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}}
 @media(min-width:900px){.vids{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .motto{font-weight:700;font-size:1.15rem;color:var(--teal,#0B6A64);margin:4px 0 0;padding-left:12px;border-left:4px solid #FF7A1A;max-width:46ch}
+
+.cal{background:#fff;border:1px solid #eadfcb;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calhead b{font-size:1.1rem}
+.calhead button{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid #d9cdb6;background:#FFFBF4;font:inherit;font-size:1.2rem;cursor:pointer}
+.calhead button:disabled{opacity:.35;cursor:default}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calgrid .dow{font-size:.72rem;font-weight:700;color:#5b6865;text-align:center;padding:4px 0;text-transform:uppercase}
+.calgrid button,.calgrid span.blank{aspect-ratio:1/1;min-height:40px;border-radius:10px;border:1.5px solid transparent;font:inherit;font-weight:600;background:#E7F6F3;color:#0B5550;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.calgrid span.blank{background:none;cursor:default}
+.calgrid button.few{background:#FFEFD5;color:#9A4A00}
+.calgrid button.full{background:#F6D9D9;color:#8A1F1F;text-decoration:line-through;cursor:not-allowed}
+.calgrid button.off{background:#F2EFE8;color:#a39b8a;cursor:not-allowed}
+.calgrid button.sel{background:#0B6A64;color:#fff;border-color:#0B6A64}
+.calgrid button.inr{background:#BFE6E0;color:#07423e}
+.calgrid button.today{border-color:#FF7A1A}
+.calgrid button:focus-visible{outline:3px solid #FF7A1A;outline-offset:1px}
+.callegend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.82rem;color:#3d4a47}
+.callegend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.calsum{background:#FFF3E6;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.calsum .row{display:flex;flex-wrap:wrap;gap:10px}
+.catsw2 button[aria-pressed=true]{background:#0B6A64;color:#fff;border-color:#0B6A64}
 .barlinks{display:flex;gap:8px;align-items:center}.btn.ghost{background:transparent;color:var(--teal,#0B6A64);border:1.5px solid currentColor}
 @media(max-width:520px){.bar .barlinks .btn{display:inline-flex}.bar .btn.ghost{display:none}}
 
@@ -248,7 +270,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <h1>Go anywhere. Your pet is <span class="hl">in good paws.</span></h1>
     <p class="lead">Pet Nanny connects pet owners in <span data-my="Johor" data-sg="Singapore">Johor</span> with a trusted sitter for visits, grooming, cleaning, litter and food. Every sitter is ID-checked, and you get photo and video updates. Prices are shown upfront, with home visits from <span class="amt" data-rm="35">RM35</span>.</p>
     <p class="motto">“We care for your pets because we are pet owners too.”</p>
-    <div class="card" style="margin-top:18px"><h3>Choose your own sitter <span class="tag">Coming soon</span></h3><p>Searching by area and service is coming soon. For now we have two sitters, so we assign one to you based on availability. Add what you need to your cart and check out. We give you a QR code to confirm payment, then confirm your booking by message or call. You can also message us on WhatsApp or Telegram any time with questions.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/60133850117?text=Hi%20Pet%20Nanny%2C%20I%27d%20like%20to%20confirm%20a%20booking." target="_blank" rel="noopener">WhatsApp us</a><a class="btn tg" href="https://t.me/+60133850117" target="_blank" rel="noopener">Telegram us</a><a class="btn ghost" href="#sitprices">See prices</a></div></div>
+    <div class="card" style="margin-top:18px"><h3>Choose your own sitter <span class="tag">Coming soon</span></h3><p>Searching by area and service is coming soon. For now we have two sitters, so we assign one to you based on availability. Add what you need to your cart and check out. We give you a QR code to confirm payment, then confirm your booking by message or call. You can also message us on WhatsApp or Telegram any time with questions.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/60133850117?text=Hi%20Pet%20Nanny%2C%20I%27d%20like%20to%20confirm%20a%20booking." target="_blank" rel="noopener">WhatsApp us</a><a class="btn tg" href="https://t.me/+60133850117" target="_blank" rel="noopener">Telegram us</a><a class="btn ghost" href="#sitprices">See prices</a><a class="btn" href="#calendar">Check availability</a></div></div>
     <form class="search" id="search" role="search" hidden style="display:none">
       <label>Area<select id="fArea"><option value="">All Johor</option></select></label>
       <label>Service<select id="fSvc"><option value="">Any service</option><option value="visit">Home visits</option></select></label>
@@ -278,6 +300,22 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" id="spWa" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a><a class="btn tg" id="spTg" href="https://t.me/+60133850117" target="_blank" rel="noopener">Message us on Telegram</a></div>
     <p class="note">Home visits of 45 minutes, once a day. Usual price is the day rate times the number of days. Travel beyond 5 km is extra. For 3 or more cats we confirm the price with you.</p>
   </section>
+
+  <section data-tab="prices" id="calendar">
+    <p class="eyebrow">Availability</p>
+    <h2>Check our booking calendar</h2>
+    <p>Pick the first and last day you need. Green days are open, orange days have few spots left, and red days are fully booked. We assign a sitter based on availability, and book at least 2 days ahead.</p>
+    <div class="cal">
+      <div class="catsw2" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b style="font-size:.9rem">Cats:</b>
+        <button type="button" class="btn small alt" data-cc="1" aria-pressed="true">1 cat</button>
+        <button type="button" class="btn small alt" data-cc="2" aria-pressed="false">2 cats</button></div>
+      <div class="calhead"><button type="button" id="calPrev" aria-label="Previous month">&lsaquo;</button><b id="calTitle" aria-live="polite"></b><button type="button" id="calNext" aria-label="Next month">&rsaquo;</button></div>
+      <div class="calgrid" id="calGrid"></div>
+      <div class="callegend"><span><i style="background:#E7F6F3;border:1px solid #9fd3cb"></i>Open</span><span><i style="background:#FFEFD5;border:1px solid #f0c68a"></i>Few spots left</span><span><i style="background:#F6D9D9;border:1px solid #e3a6a6"></i>Fully booked</span><span><i style="background:#F2EFE8;border:1px solid #d9d2c0"></i>Not available</span></div>
+      <div class="calsum" id="calSum" aria-live="polite">Choose your first day to see the price.</div>
+    </div>
+  </section>
+
 
   <section data-tab="prices" id="quote">
     <p class="eyebrow">Instant estimate</p>
@@ -1100,5 +1138,56 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
 (function(){var tl=document.querySelector('.tabs');if(!tl)return;tl.addEventListener("keydown",function(e){var k=e.key;if(["ArrowRight","ArrowLeft","Home","End"].indexOf(k)<0)return;var b=[].slice.call(tl.querySelectorAll("button")),i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();var n=k==="Home"?0:k==="End"?b.length-1:(i+(k==="ArrowRight"?1:-1)+b.length)%b.length;b[n].focus();b[n].click()})})();
 
 (function(){var tl=document.querySelector('.tabs');if(!tl)return;function u(){tl.classList.toggle("more",tl.scrollLeft+tl.clientWidth<tl.scrollWidth-6)}tl.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);setTimeout(u,50);setTimeout(u,400)})();
+
+(function(){
+  /* AVAILABILITY: edit these lists to update the calendar. Dates are YYYY-MM-DD. */
+  var AVAIL={leadDays:2,maxMonths:4,full:[],few:[],closed:[]};
+  var grid=document.getElementById("calGrid");if(!grid)return;
+  var title=document.getElementById("calTitle"),sum=document.getElementById("calSum"),prev=document.getElementById("calPrev"),next=document.getElementById("calNext");
+  var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var cats=1,a=null,b=null;
+  function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+  function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+  var t0=new Date();t0=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+  var first=new Date(t0.getFullYear(),t0.getMonth()+0,t0.getDate()+AVAIL.leadDays);
+  var lastDay=new Date(t0.getFullYear(),t0.getMonth()+AVAIL.maxMonths+1,0);
+  var view=new Date(first.getFullYear(),first.getMonth(),1);
+  function status(d){var k=iso(d);if(d<first||d>lastDay||AVAIL.closed.indexOf(k)>-1)return"off";if(AVAIL.full.indexOf(k)>-1)return"full";if(AVAIL.few.indexOf(k)>-1)return"few";return"open"}
+  function off(n){return n>=30?10:n>=21?9:n>=14?7:n>=7?5:n>=6?4:n>=5?3:n>=3?2:0}
+  function plan(n,c){var base=c>1?45:35,per=base-off(n);return{per:per,total:per*n,usual:base*n}}
+  function fmt(d){return d.getDate()+" "+MN[d.getMonth()].slice(0,3)+" "+d.getFullYear()}
+  function days(x,y){return Math.round((y-x)/864e5)+1}
+  function blocked(x,y){for(var d=new Date(x);d<=y;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){var s=status(d);if(s==="off"||s==="full")return iso(d)}return null}
+  function draw(){
+    title.textContent=MN[view.getMonth()]+" "+view.getFullYear();
+    prev.disabled=view<=new Date(first.getFullYear(),first.getMonth(),1);
+    next.disabled=view>=new Date(lastDay.getFullYear(),lastDay.getMonth(),1);
+    var h="",dw=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(x){return'<div class="dow">'+x+'</div>'}).join("");
+    var lead=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    for(var i=0;i<lead;i++)h+='<span class="blank"></span>';
+    for(var d=1;d<=n;d++){var dt=new Date(view.getFullYear(),view.getMonth(),d),st=status(dt),k=iso(dt),cl=st==="open"?"":st;
+      if(a&&b&&dt>=a&&dt<=b)cl+=" inr";if((a&&k===iso(a))||(b&&k===iso(b)))cl+=" sel";if(k===iso(t0))cl+=" today";
+      var lbl=d+" "+MN[dt.getMonth()]+": "+(st==="open"?"open":st==="few"?"few spots left":st==="full"?"fully booked":"not available");
+      h+='<button type="button" class="'+cl+'" data-k="'+k+'" aria-label="'+lbl+'"'+(st==="off"||st==="full"?' aria-disabled="true"':"")+'>'+d+'</button>'}
+    grid.innerHTML=dw+h;summary();
+  }
+  function summary(){
+    if(!a){sum.textContent="Choose your first day to see the price.";return}
+    if(!b){sum.innerHTML="<b>From "+fmt(a)+".</b> Now choose your last day, or tap the same day again for a 1-day visit.";return}
+    var n=days(a,b),bad=blocked(a,b);
+    if(bad){sum.innerHTML="<b>Some of these days are not available.</b> Pick other dates, or message us and we will see what we can do.<div class='row'><button type='button' class='btn small alt' id='calReset'>Pick new dates</button></div>";document.getElementById("calReset").onclick=function(){a=b=null;draw()};return}
+    var p=plan(n,cats),rng=iso(a)===iso(b)?fmt(a):fmt(a)+" to "+fmt(b);
+    var msg="Hi Pet Nanny, I'd like to book pet sitting for "+cats+" cat"+(cats>1?"s":"")+". Dates: "+rng+" ("+n+" day"+(n>1?"s":"")+").";
+    sum.innerHTML="<b>"+rng+"</b><span>"+n+" day"+(n>1?"s":"")+", "+cats+" cat"+(cats>1?"s":"")+": <b>RM"+p.total+"</b> (RM"+p.per+" per day"+(p.usual>p.total?", you save RM"+(p.usual-p.total):"")+")</span><div class='row'><button type='button' class='btn small' id='calAdd'>Add to cart</button><a class='btn small alt' target='_blank' rel='noopener' href='https://wa.me/60133850117?text="+encodeURIComponent(msg)+"'>Ask on WhatsApp</a><button type='button' class='btn small alt' id='calReset'>Pick new dates</button></div>";
+    document.getElementById("calReset").onclick=function(){a=b=null;draw()};
+    document.getElementById("calAdd").onclick=function(){if(!window.pnAddSit)return;window.pnAddSit(p.total,"Home visit: "+n+" day"+(n>1?"s":"")+", "+cats+" cat"+(cats>1?"s":"")+" (RM"+p.per+" per day), "+rng);this.textContent="Added to cart";var me=this;setTimeout(function(){me.textContent="Add to cart"},1500)};
+  }
+  grid.addEventListener("click",function(e){var x=e.target.closest("button[data-k]");if(!x)return;var d=parse(x.dataset.k),st=status(d);if(st==="off"||st==="full")return;
+    if(!a||(a&&b)){a=d;b=null}else if(d<a){a=d}else{b=d}draw();var f=grid.querySelector("button[data-k='"+x.dataset.k+"']");if(f)f.focus()});
+  prev.onclick=function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
+  next.onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
+  [].slice.call(document.querySelectorAll("[data-cc]")).forEach(function(x){x.addEventListener("click",function(){cats=+x.dataset.cc;[].slice.call(document.querySelectorAll("[data-cc]")).forEach(function(o){o.setAttribute("aria-pressed",o===x)});summary()})});
+  draw();
+})();
 </script>
 </body></html>
