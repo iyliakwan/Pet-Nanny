@@ -122,6 +122,13 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .calsum{background:#FFF3E6;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
 .calsum .row{display:flex;flex-wrap:wrap;gap:10px}
 .catsw2 button[aria-pressed=true]{background:#0B6A64;color:#fff;border-color:#0B6A64}
+
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stamps .st{aspect-ratio:1/1;border:2px dashed #cdbd9e;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:#8a7d62;background:#fff;font-size:.95rem;position:relative}
+.stamps .st small{font-size:.58rem;font-weight:700;line-height:1.1;text-align:center;padding:0 3px;margin-top:2px}
+.stamps .st.rw{border-style:solid;border-color:#FF7A1A;background:#FFF3E6;color:#C2410C}
+.stamps .st.rw.big{background:#FF7A1A;color:#fff}
+@media(min-width:600px){.stamps{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .barlinks{display:flex;gap:8px;align-items:center}.btn.ghost{background:transparent;color:var(--teal,#0B6A64);border:1.5px solid currentColor}
 @media(max-width:520px){.bar .barlinks .btn{display:inline-flex}.bar .btn.ghost{display:none}}
 
@@ -315,6 +322,29 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
       <div class="calsum" id="calSum" aria-live="polite">Choose your first day to see the price.</div>
     </div>
   </section>
+
+  <section data-tab="prices" id="stamps">
+    <p class="eyebrow">Loyalty</p>
+    <h2>Pet Nanny stamp card</h2>
+    <p>Our prices are fixed so every nanny is paid fairly. Instead of haggling, you earn rewards every time you book with us. One stamp for each completed booking.</p>
+    <div class="stamps" role="img" aria-label="Ten stamp card. Rewards at stamp 3, 5 and 10.">
+      <div class="st">1</div><div class="st">2</div><div class="st rw">3<small>Free add-on</small></div><div class="st">4</div><div class="st rw big">5<small>RM20 off</small></div>
+      <div class="st">6</div><div class="st">7</div><div class="st">8</div><div class="st">9</div><div class="st rw big">10<small>Free care package</small></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>3rd booking</h3><p>A free add-on worth about RM10: nail clipping or litter box deep clean.</p></div>
+      <div class="card"><h3>5th booking</h3><p>RM20 off a booking of 3 days or more.</p></div>
+      <div class="card"><h3>10th booking</h3><p>A free full care package (worth RM80).</p></div>
+      <div class="card"><h3>Regular member</h3><p>After your 5th booking, book again within 60 days and take 5% off each booking (up to RM10 off).</p></div>
+    </div>
+    <ul class="ticks">
+      <li><span>Rewards are used on your next booking. Tell us on WhatsApp or Telegram how many stamps you have and we apply it before we send your QR code.</span></li>
+      <li><span>One reward per booking. Rewards do not stack with plans or other discounts, and stamps expire 12 months after your last booking.</span></li>
+      <li><span>The 5% for regular members applies to sitting only, not to add-ons, plans or donations.</span></li>
+    </ul>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/60133850117?text=Hi%20Pet%20Nanny%2C%20I%27d%20like%20to%20check%20my%20stamps." target="_blank" rel="noopener">Check my stamps</a><a class="btn ghost" href="#calendar">Check availability</a></div>
+  </section>
+
 
 
   <section data-tab="prices" id="quote">
@@ -808,7 +838,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <ul class="cl" id="cartList"></ul>
     <div id="cartPromo" class="cpromo"></div>
     <div class="ctot"><span>Total</span><span id="cartTotal">RM0</span></div>
-    <p class="note"><b>How it works:</b> check out to send us your order, we give you a QR code to confirm payment, then we confirm your booking by message or call. Questions? Message us any time.</p>
+    <p class="note"><b>How it works:</b> check out to send us your order (returning customer? tell us your stamp count and we apply your reward), we give you a QR code to confirm payment, then we confirm your booking by message or call. Questions? Message us any time.</p>
     <button type="button" class="btn" id="cartInv">Check out and get invoice</button>
     <p class="note" style="margin:0;text-align:center">You pay after checkout. We send you a QR code to pay.</p>
     <a class="btn" id="cartWa" style="display:none" href="#" target="_blank" rel="noopener">Check out on WhatsApp</a>
