@@ -139,6 +139,24 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .mycard .badge.ok{background:#E6F4F1;color:#0B6A64;border-color:#0B6A64}
 .mycard .st.on{background:#0B6A64;color:#fff;border:2px solid #0B6A64;border-style:solid}
 .mycard .st small{font-size:.5rem;padding:0 2px}.mycard .st.on.rw{background:#0B6A64;color:#fff;border-color:#FF7A1A}.mycard .msg{font-size:.92rem;color:#3d3a30;margin:10px 0 0}
+
+.rq{border:2px solid #FF7A1A;border-radius:18px;background:#fff;padding:16px;margin-top:6px}
+.rq [hidden]{display:none!important}.rq form{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.rq form{grid-template-columns:1fr 1fr}.rq .full{grid-column:1/-1}}
+.rq label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.88rem;color:#3d3a30}
+.rq input,.rq select,.rq textarea{font:inherit;font-weight:400;padding:11px 12px;border:2px solid #cdbd9e;border-radius:12px;background:#fff;min-width:0}
+.rq textarea{min-height:70px;resize:vertical}
+.rq .est{background:#FFF3E6;border-radius:12px;padding:10px 12px;font-weight:700;color:#C2410C}
+.rq .err{color:#b42318;font-weight:700;font-size:.9rem;min-height:1.2em}
+.trk{list-style:none;margin:12px 0;padding:0;display:grid;gap:0}
+.trk li{position:relative;padding:8px 0 8px 36px;font-weight:600;color:#8a7d62}
+.trk li:before{content:"";position:absolute;left:6px;top:11px;width:16px;height:16px;border-radius:50%;border:2px solid #cdbd9e;background:#fff}
+.trk li:after{content:"";position:absolute;left:13px;top:29px;width:2px;height:calc(100% - 18px);background:#e5dcc8}
+.trk li:last-child:after{display:none}
+.trk li.done{color:#0B6A64}.trk li.done:before{background:#0B6A64;border-color:#0B6A64}
+.trk li.now{color:#C2410C}.trk li.now:before{background:#FF7A1A;border-color:#FF7A1A;box-shadow:0 0 0 4px #FFE3CC}
+.trk small{display:block;font-weight:400;color:#5b5a52}
+.rq .ref{font-weight:800;letter-spacing:.04em}
 .barlinks{display:flex;gap:8px;align-items:center}.btn.ghost{background:transparent;color:var(--teal,#0B6A64);border:1.5px solid currentColor}
 @media(max-width:520px){.bar .barlinks .btn{display:inline-flex}.bar .btn.ghost{display:none}}
 
@@ -286,6 +304,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <p class="eyebrow" data-my="Pet sitters across Johor" data-sg="Pet sitters across Singapore">Pet sitters across Johor</p>
     <h1>Go anywhere. Your pet is <span class="hl">in good paws.</span></h1>
     <p class="lead">Pet Nanny connects pet owners in <span data-my="Johor" data-sg="Singapore">Johor</span> with a trusted sitter for visits, grooming, cleaning, litter and food. Every sitter is ID-checked, and you get photo and video updates. Prices are shown upfront, with home visits from <span class="amt" data-rm="35">RM35</span>.</p>
+    <p style="margin:14px 0 0"><a class="btn" href="#request">Request a sitter</a></p>
     <p class="motto">“We care for your pets because we are pet owners too.”</p>
     <div class="card" style="margin-top:18px"><h3>Choose your own sitter <span class="tag">Coming soon</span></h3><p>Searching by area and service is coming soon. For now we have two sitters, so we assign one to you based on availability. Add what you need to your cart and check out. We give you a QR code to confirm payment, then confirm your booking by message or call. You can also message us on WhatsApp or Telegram any time with questions.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/60133850117?text=Hi%20Pet%20Nanny%2C%20I%27d%20like%20to%20confirm%20a%20booking." target="_blank" rel="noopener">WhatsApp us</a><a class="btn tg" href="https://t.me/+60133850117" target="_blank" rel="noopener">Telegram us</a><a class="btn ghost" href="#sitprices">See prices</a><a class="btn" href="#calendar">Check availability</a></div></div>
     <form class="search" id="search" role="search" hidden style="display:none">
@@ -294,6 +313,30 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
       <button class="btn" type="submit">Show sitters</button>
     </form>
   </header>
+
+  <section data-tab="home" id="request">
+    <p class="eyebrow">Request a sitter</p>
+    <h2>Tell us what you need. We confirm in minutes.</h2>
+    <p>No payment now. Send your request, we match you with a sitter and confirm by message, then you pay by QR code and follow your booking below.</p>
+    <div class="rq" id="rq">
+      <form id="rqForm" novalidate>
+        <label>Your name<input id="rqName" autocomplete="name" required></label>
+        <label>Phone (WhatsApp)<input id="rqPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 012-345 6789" required></label>
+        <label>Area<select id="rqArea"><option>Johor Bahru</option><option>Iskandar Puteri</option><option>Skudai</option><option>Mount Austin</option><option>Permas Jaya</option><option>Masai</option><option>Pasir Gudang</option><option>Other (tell us in notes)</option></select></label>
+        <label>Cats<select id="rqCats"><option value="1">1 cat</option><option value="2">2 cats</option><option value="3">3 or more cats (we confirm the price)</option></select></label>
+        <label>First day<input id="rqStart" type="date" required></label>
+        <label>Last day<input id="rqEnd" type="date" required></label>
+        <label>Visits per day<select id="rqVis"><option value="1">1 visit a day</option><option value="2">2 visits a day (RM65 a day, up to 3 cats)</option></select></label>
+        <label>Other pets (optional)<input id="rqOther" placeholder="e.g. 1 hamster, 1 rabbit"></label>
+        <label class="full">Notes (optional)<textarea id="rqNotes" placeholder="Feeding, medication, access to your home, anything we should know"></textarea></label>
+        <div class="est full" id="rqEst" aria-live="polite">Pick your dates to see an estimate.</div>
+        <div class="err full" id="rqErr" role="alert"></div>
+        <button class="btn full" type="submit">Send my request</button>
+      </form>
+      <div id="rqDone" hidden></div>
+    </div>
+  </section>
+
 
   <section data-tab="home" id="follow">
     <p class="eyebrow">Follow us</p>
@@ -1224,7 +1267,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
 
 (function(){
   /* AVAILABILITY: edit these lists to update the calendar. Dates are YYYY-MM-DD. */
-  var AVAIL={leadDays:2,maxMonths:4,full:[],few:[],closed:[]};
+  var AVAIL={leadDays:2,maxMonths:4,full:[],few:[],closed:[]};window.PN_AVAIL=AVAIL;
   var grid=document.getElementById("calGrid");if(!grid)return;
   var title=document.getElementById("calTitle"),sum=document.getElementById("calSum"),prev=document.getElementById("calPrev"),next=document.getElementById("calNext");
   var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -1311,6 +1354,71 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
         if(f)show(f);else none("We could not find a card for that number yet. Your card starts after your first booking. If you have booked before, message us and we will check.");
       }).catch(function(){none("Sorry, we could not load your card right now. Message us and we will check your stamps for you.")});
     });
+  })();
+
+  (function(){
+    // Paste your published Google Sheet CSV link (tab "Requests") between the quotes to turn on live status updates.
+    var REQ_CSV=window.PN_REQ_CSV||"";
+    var $=function(i){return document.getElementById(i)};if(!$("rqForm"))return;
+    var STEPS=["Requested","Confirmed","Paid","Visit in progress","Done"];
+    var DESC=["We received your request.","We found you a sitter and confirmed by message.","Payment received by QR code.","Your sitter is looking after your pet.","All done. Thank you!"];
+    var WA="60133850117";
+    function p2(n){return(n<10?"0":"")+n}
+    function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+    var t0=new Date(),lead=(window.PN_AVAIL&&window.PN_AVAIL.leadDays)||2,min=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+lead);
+    $("rqStart").min=iso(min);$("rqEnd").min=iso(min);
+    function off(d){return d>=6?4:d>=5?3:d>=3?2:0}
+    function calc(){
+      var a=$("rqStart").value,b=$("rqEnd").value,E=$("rqEst");if(!a||!b){E.textContent="Pick your dates to see an estimate.";return null}
+      var d=Math.round((new Date(b+"T00:00")-new Date(a+"T00:00"))/864e5)+1;if(d<1){E.textContent="Your last day must be on or after your first day.";return null}
+      var cats=+$("rqCats").value,vis=+$("rqVis").value;
+      if(cats>2){E.textContent=d+" day"+(d>1?"s":"")+": we confirm the price for 3 or more cats.";return{d:d,total:null}}
+      var total=vis===2?65*d:(cats>1?45:35)-0,per;
+      if(vis!==2){per=(cats>1?45:35)-off(d);total=per*d;E.textContent=d+" day"+(d>1?"s":"")+": about RM"+total+" (RM"+per+" a day). Final price confirmed by us."}
+      else E.textContent=d+" day"+(d>1?"s":"")+": about RM"+total+" (RM65 a day, 2 visits). Final price confirmed by us.";
+      return{d:d,total:total}
+    }
+    ["rqStart","rqEnd","rqCats","rqVis"].forEach(function(i){$(i).addEventListener("change",function(){if(i==="rqStart"&&$("rqEnd").value<$("rqStart").value)$("rqEnd").value=$("rqStart").value;$("rqEnd").min=$("rqStart").value||iso(min);calc()})});
+    function blocked(a,b){var A=window.PN_AVAIL;if(!A)return null;for(var d=new Date(a+"T00:00");iso(d)<=b;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)){var k=iso(d);if(A.closed.indexOf(k)>-1||A.full.indexOf(k)>-1)return k}return null}
+    function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+    function track(ref,idx,note){
+      var box=$("rqDone");var h=el("div");
+      h.appendChild(el("p","eyebrow","Your request"));var r=el("h3");r.appendChild(document.createTextNode("Reference "));r.appendChild(el("span","ref",ref));h.appendChild(r);
+      var ul=el("ul","trk");STEPS.forEach(function(s,i){var li=el("li",i<idx?"done":i===idx?"now":"");li.appendChild(document.createTextNode(s));if(i<=idx)li.appendChild(el("small",null,DESC[i]));ul.appendChild(li)});
+      h.appendChild(ul);if(note)h.appendChild(el("p",null,note));return h}
+    function render(q,idx,live){
+      var box=$("rqDone");box.textContent="";box.hidden=false;$("rqForm").hidden=true;
+      var h=track(q.ref,idx,live?"Status from our team, just now.":"We reply by WhatsApp or Telegram, usually within a few minutes during the day. If you have not sent the message yet, tap a button below.");
+      box.appendChild(h);
+      var row=el("div");row.style.cssText="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px";
+      var wa=el("a","btn","Send on WhatsApp");wa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(q.msg);wa.target="_blank";wa.rel="noopener";row.appendChild(wa);
+      var tg=el("a","btn tg","Send on Telegram");tg.href="https://t.me/+"+WA;tg.target="_blank";tg.rel="noopener";tg.addEventListener("click",function(){try{navigator.clipboard.writeText(q.msg);tg.textContent="Copied. Paste it in Telegram"}catch(e){}});row.appendChild(tg);
+      var rf=el("button","btn ghost","Refresh status");rf.type="button";rf.addEventListener("click",function(){refresh(q)});row.appendChild(rf);
+      var nw=el("button","btn ghost","New request");nw.type="button";nw.addEventListener("click",function(){try{localStorage.removeItem("pn-req")}catch(e){}box.hidden=true;$("rqForm").hidden=false;$("rqForm").reset();calc()});row.appendChild(nw);
+      box.appendChild(row);
+    }
+    function parse(t){var rows=[],r=[],f="",q=false,i,c;for(i=0;i<t.length;i++){c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){r.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";if(r.length>1||r[0]!=="")rows.push(r);r=[]}else f+=c}if(f!==""||r.length){r.push(f);rows.push(r)}return rows}
+    function refresh(q){
+      if(!REQ_CSV){render(q,0,false);return}
+      fetch(REQ_CSV,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+        var rows=parse(t),h=rows[0].map(function(x){return x.trim().toLowerCase()}),ri=h.indexOf("ref"),si=h.indexOf("status"),idx=0,live=false;
+        rows.slice(1).forEach(function(r){if((r[ri]||"").trim().toUpperCase()===q.ref){var k=STEPS.map(function(x){return x.toLowerCase()}).indexOf((r[si]||"").trim().toLowerCase());if(k>-1){idx=k;live=true}}});
+        render(q,idx,live)}).catch(function(){render(q,0,false)})}
+    $("rqForm").addEventListener("submit",function(e){
+      e.preventDefault();var err=$("rqErr");err.textContent="";
+      var name=$("rqName").value.trim(),ph=$("rqPhone").value.replace(/\D/g,""),a=$("rqStart").value,b=$("rqEnd").value;
+      if(!name){err.textContent="Please type your name.";$("rqName").focus();return}
+      if(ph.length<9){err.textContent="Please type your full WhatsApp number.";$("rqPhone").focus();return}
+      if(!a||!b||b<a){err.textContent="Please choose your first and last day.";return}
+      if(a<iso(min)){err.textContent="We need at least "+lead+" days notice. For urgent requests, message us on WhatsApp.";return}
+      var bl=blocked(a,b);if(bl){err.textContent="Sorry, we are not available on "+bl+". Please pick other dates or message us.";return}
+      var c=calc(),n=$("rqCats").selectedOptions[0].text,vis=$("rqVis").value;
+      var d=new Date(),ref="PN-R"+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+"-"+(100+Math.floor(Math.random()*900));
+      var msg="Hi Pet Nanny, I'd like to request a sitter.\nReference: "+ref+"\nName: "+name+"\nPhone: "+$("rqPhone").value.trim()+"\nArea: "+$("rqArea").value+"\nPets: "+n.replace(/ \(.*\)/,"")+($("rqOther").value.trim()?", "+$("rqOther").value.trim():"")+"\nDates: "+a+" to "+b+" ("+c.d+" day"+(c.d>1?"s":"")+", "+vis+" visit"+(vis==="2"?"s":"")+" a day)"+(c.total?"\nEstimate: RM"+c.total:"\nEstimate: to confirm")+($("rqNotes").value.trim()?"\nNotes: "+$("rqNotes").value.trim():"")+"\nPlease confirm and send me the QR code to pay.";
+      var q={ref:ref,msg:msg};try{localStorage.setItem("pn-req",JSON.stringify(q))}catch(x){}
+      render(q,0,false);window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+    });
+    try{var sv=JSON.parse(localStorage.getItem("pn-req")||"null");if(sv&&sv.ref&&sv.msg)refresh(sv)}catch(x){}
   })();
 </script>
 </body></html>
