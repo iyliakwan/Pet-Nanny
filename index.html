@@ -162,6 +162,11 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .promo small{display:block;font-weight:500;opacity:.95;margin-top:6px}
 .rq .chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:600}
 .rq .chk input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.pt{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+@media(min-width:700px){.pt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pt .card h3{margin:6px 0}
+.pt .lab{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:#E6F4F1;color:#0B6A64}
+.pt .code{display:inline-block;margin-top:6px;padding:4px 10px;border:2px dashed #FF7A1A;border-radius:10px;font-weight:800;color:#C2410C}
 .barlinks{display:flex;gap:8px;align-items:center}.btn.ghost{background:transparent;color:var(--teal,#0B6A64);border:1.5px solid currentColor}
 @media(max-width:520px){.bar .barlinks .btn{display:inline-flex}.bar .btn.ghost{display:none}}
 
@@ -778,6 +783,16 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     </div>
     <p class="note">We will name our partner shelters and rescuers and publish a yearly report showing how the money was spent. Details shown are our plan and will be confirmed at launch.</p>
   </section>
+
+  <section data-tab="safety" id="partners">
+    <p class="eyebrow">Our partners</p>
+    <h2>Thanks to our partners</h2>
+    <p>Local businesses help us look after your pets. We label every partner clearly, so you always know who gave what.</p>
+    <div class="pt" id="ptList"></div>
+    <div class="card" id="ptJoin"><h3>Want to partner with Pet Nanny?</h3><p>Vets, groomers, pet shops, pet hotels, print shops and pet brands are welcome. Tell us what you can offer and we will find a way to say thank you.</p><p><a class="btn" href="#partner">Become a partner</a></p></div>
+    <p style="font-size:.85rem;color:#5b5a52">Labels: <b>Sponsor</b> pays or gives products for a mention. <b>Gifted</b> means the product was given free. <b>Partner</b> means we refer customers to each other. We only feature products we have checked are safe for pets.</p>
+  </section>
+
 
   <section data-tab="sitters" class="band">
     <p class="eyebrow" style="color:var(--bg)">For cat sitters</p>
@@ -1429,5 +1444,20 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
   })();
 
   (function(){var d=new Date(),end=new Date(2027,0,31,23,59,59);if(d>end){var p=document.getElementById("nyPromo"),b=document.getElementById("rqNyBox");if(p)p.hidden=true;if(b)b.hidden=true;var c=document.getElementById("rqNew");if(c)c.checked=false}})();
+
+  (function(){
+    // Add partners here, then republish. type: "Sponsor", "Gifted" or "Partner". code and url are optional.
+    var PARTNERS=window.PN_PARTNERS||[];
+    var L=document.getElementById("ptList");if(!L)return;
+    if(!PARTNERS.length){L.hidden=true;return}
+    PARTNERS.forEach(function(p){
+      var c=document.createElement("div");c.className="card";
+      var b=document.createElement("span");b.className="lab";b.textContent=p.type||"Partner";c.appendChild(b);
+      var h=document.createElement("h3");h.textContent=p.name;c.appendChild(h);
+      if(p.line){var t=document.createElement("p");t.textContent=p.line;c.appendChild(t)}
+      if(p.code){var d=document.createElement("p");d.appendChild(document.createTextNode("Promo code for our followers: "));var k=document.createElement("span");k.className="code";k.textContent=p.code;d.appendChild(k);c.appendChild(d)}
+      if(p.url&&/^https:\/\//.test(p.url)){var a=document.createElement("a");a.className="btn ghost small";a.href=p.url;a.target="_blank";a.rel="noopener sponsored";a.textContent="Visit "+p.name;c.appendChild(a)}
+      L.appendChild(c)});
+  })();
 </script>
 </body></html>
