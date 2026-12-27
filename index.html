@@ -157,6 +157,11 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .trk li.now{color:#C2410C}.trk li.now:before{background:#FF7A1A;border-color:#FF7A1A;box-shadow:0 0 0 4px #FFE3CC}
 .trk small{display:block;font-weight:400;color:#5b5a52}
 .rq .ref{font-weight:800;letter-spacing:.04em}
+.promo{margin:16px 0 0;padding:14px 16px;border-radius:16px;background:#FF7A1A;color:#fff;font-weight:600}
+.promo b{font-family:'Archivo Black';display:block;font-size:1.05rem;margin-bottom:4px}
+.promo small{display:block;font-weight:500;opacity:.95;margin-top:6px}
+.rq .chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:600}
+.rq .chk input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
 .barlinks{display:flex;gap:8px;align-items:center}.btn.ghost{background:transparent;color:var(--teal,#0B6A64);border:1.5px solid currentColor}
 @media(max-width:520px){.bar .barlinks .btn{display:inline-flex}.bar .btn.ghost{display:none}}
 
@@ -301,6 +306,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     <h1>Go anywhere. Your pet is <span class="hl">in good paws.</span></h1>
     <p class="lead">Pet Nanny connects pet owners in <span data-my="Johor" data-sg="Singapore">Johor</span> with a trusted sitter for visits, grooming, cleaning, litter and food. Every sitter is ID-checked, and you get photo and video updates. Prices are shown upfront, with home visits from <span class="amt" data-rm="35">RM35</span>.</p>
     <p style="margin:14px 0 0"><a class="btn" href="#request">Request a sitter</a></p>
+    <div class="promo" id="nyPromo"><b>New Year offer</b>Book your first Pet Nanny visit in January 2027 and get a free brushing, plus a stamp card that starts with 2 stamps.<small>New customers only. One per household. Not combined with other offers. Ends 31 January 2027.</small></div>
     <p class="motto">“We care for your pets because we are pet owners too.”</p>
     <div class="card" style="margin-top:18px"><h3>Choose your own sitter <span class="tag">Coming soon</span></h3><p>Searching by area and service is coming soon. For now we have two sitters, so we assign one to you based on availability. Add what you need to your cart and check out. We give you a QR code to confirm payment, then confirm your booking by message or call. You can also message us on WhatsApp or Telegram any time with questions.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://wa.me/60133850117?text=Hi%20Pet%20Nanny%2C%20I%27d%20like%20to%20confirm%20a%20booking." target="_blank" rel="noopener">WhatsApp us</a><a class="btn tg" href="https://t.me/+60133850117" target="_blank" rel="noopener">Telegram us</a><a class="btn ghost" href="#sitprices">See prices</a><a class="btn" href="#calendar">Check availability</a></div></div>
     <form class="search" id="search" role="search" hidden style="display:none">
@@ -324,6 +330,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
         <label>Last day<input id="rqEnd" type="date" required></label>
         <label>Visits per day<select id="rqVis"><option value="1">1 visit a day</option><option value="2">2 visits a day (RM65 a day, up to 3 cats)</option></select></label>
         <label>Other pets (optional)<input id="rqOther" placeholder="e.g. 1 hamster, 1 rabbit"></label>
+        <label class="full chk" id="rqNyBox"><input type="checkbox" id="rqNew"><span>This is my first booking with Pet Nanny (New Year offer: free brushing and 2 stamps)</span></label>
         <label class="full">Notes (optional)<textarea id="rqNotes" placeholder="Feeding, medication, access to your home, anything we should know"></textarea></label>
         <div class="est full" id="rqEst" aria-live="polite">Pick your dates to see an estimate.</div>
         <div class="err full" id="rqErr" role="alert"></div>
@@ -444,7 +451,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
     </div>
     <ul class="ticks">
       <li><span>Rewards are used on your next booking. Tell us on WhatsApp or Telegram how many stamps you have and we apply it before we send your QR code.</span></li>
-      <li><span>One reward or discount per booking: if you qualify for more than one (a stamp reward and a member discount, say), we apply whichever saves you more. Rewards do not stack with plans or other discounts, and stamps expire 12 months after your last booking.</span></li>
+      <li><span>New customers in January 2027 start with 2 stamps (New Year offer). One reward or discount per booking: if you qualify for more than one (a stamp reward and a member discount, say), we apply whichever saves you more. Rewards do not stack with plans or other discounts, and stamps expire 12 months after your last booking.</span></li>
       <li><span>The 5% for regular members applies to sitting only, not to add-ons, plans or donations.</span></li>
     </ul>
         <div class="mycard" id="mycard">
@@ -1414,11 +1421,13 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
       var bl=blocked(a,b);if(bl){err.textContent="Sorry, we are not available on "+bl+". Please pick other dates or message us.";return}
       var c=calc(),n=$("rqCats").selectedOptions[0].text,vis=$("rqVis").value;
       var d=new Date(),ref="PN-R"+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+"-"+(100+Math.floor(Math.random()*900));
-      var msg="Hi Pet Nanny, I'd like to request a sitter.\nReference: "+ref+"\nName: "+name+"\nPhone: "+$("rqPhone").value.trim()+"\nArea: "+$("rqArea").value+"\nPets: "+n.replace(/ \(.*\)/,"")+($("rqOther").value.trim()?", "+$("rqOther").value.trim():"")+"\nDates: "+a+" to "+b+" ("+c.d+" day"+(c.d>1?"s":"")+", "+vis+" visit"+(vis==="2"?"s":"")+" a day)"+(c.total?"\nEstimate: RM"+c.total:"\nEstimate: to confirm")+($("rqNotes").value.trim()?"\nNotes: "+$("rqNotes").value.trim():"")+"\nPlease confirm and send me the QR code to pay.";
+      var msg="Hi Pet Nanny, I'd like to request a sitter.\nReference: "+ref+"\nName: "+name+"\nPhone: "+$("rqPhone").value.trim()+"\nArea: "+$("rqArea").value+"\nPets: "+n.replace(/ \(.*\)/,"")+($("rqOther").value.trim()?", "+$("rqOther").value.trim():"")+"\nDates: "+a+" to "+b+" ("+c.d+" day"+(c.d>1?"s":"")+", "+vis+" visit"+(vis==="2"?"s":"")+" a day)"+(c.total?"\nEstimate: RM"+c.total:"\nEstimate: to confirm")+($("rqNotes").value.trim()?"\nNotes: "+$("rqNotes").value.trim():"")+($("rqNew")&&$("rqNew").checked?"\nFirst booking: yes. Please apply the New Year offer (free brushing and 2 stamps).":"")+"\nPlease confirm and send me the QR code to pay.";
       var q={ref:ref,msg:msg};try{localStorage.setItem("pn-req",JSON.stringify(q))}catch(x){}
       render(q,0,false);window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
     });
     try{var sv=JSON.parse(localStorage.getItem("pn-req")||"null");if(sv&&sv.ref&&sv.msg)refresh(sv)}catch(x){}
   })();
+
+  (function(){var d=new Date(),end=new Date(2027,0,31,23,59,59);if(d>end){var p=document.getElementById("nyPromo"),b=document.getElementById("rqNyBox");if(p)p.hidden=true;if(b)b.hidden=true;var c=document.getElementById("rqNew");if(c)c.checked=false}})();
 </script>
 </body></html>
