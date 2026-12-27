@@ -366,7 +366,7 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
       <li><span><b>Boarding at the sitter's home:</b> coming soon.</span></li>
     </ul></div>
     <div class="row" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" id="spWa" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a><a class="btn tg" id="spTg" href="https://t.me/+60133850117" target="_blank" rel="noopener">Message us on Telegram</a></div>
-    <p class="note">Home visits of 45 minutes, once a day. Usual price is the day rate times the number of days. Travel beyond 5 km is extra. For 3 or more cats we confirm the price with you. Change or cancel up to 48 hours before the visit at no charge. Later than that, or if you miss the visit, we keep half the amount.</p>
+    <p class="note">Home visits of 45 minutes, once a day. Usual price is the day rate times the number of days. Travel beyond 5 km is extra. For 3 or more cats we confirm the price with you. Change or cancel up to 48 hours before the visit at no charge. Later than that, or if you miss the visit, we keep half the amount. <b>Public holidays and festive peak days:</b> RM5 more per visit (for example RM40 instead of RM35 for one cat). It is a thank-you bonus that goes entirely to your sitter, and we tell you the dates before each season.</p>
   </section>
 
   <section data-tab="prices" id="plans">
@@ -1395,8 +1395,8 @@ legend{font-weight:700;font-size:.85rem;padding:0 0 6px}
       var cats=+$("rqCats").value,vis=+$("rqVis").value;
       if(cats>2){E.textContent=d+" day"+(d>1?"s":"")+": we confirm the price for 3 or more cats.";return{d:d,total:null}}
       var total=vis===2?65*d:(cats>1?45:35)-0,per;
-      if(vis!==2){per=(cats>1?45:35)-off(d);total=per*d;E.textContent=d+" day"+(d>1?"s":"")+": about RM"+total+" (RM"+per+" a day). Final price confirmed by us."}
-      else E.textContent=d+" day"+(d>1?"s":"")+": about RM"+total+" (RM65 a day, 2 visits). Final price confirmed by us.";
+      if(vis!==2){per=(cats>1?45:35)-off(d);total=per*d;E.textContent=d+" day"+(d>1?"s":"")+": about RM"+total+" (RM"+per+" a day). Final price confirmed by us. Public holiday and festive peak days are RM5 more per visit."}
+      else E.textContent=d+" day"+(d>1?"s":"")+": about RM"+total+" (RM65 a day, 2 visits). Final price confirmed by us. Public holiday and festive peak days are RM5 more per visit.";
       return{d:d,total:total}
     }
     ["rqStart","rqEnd","rqCats","rqVis"].forEach(function(i){$(i).addEventListener("change",function(){if(i==="rqStart"&&$("rqEnd").value<$("rqStart").value)$("rqEnd").value=$("rqStart").value;$("rqEnd").min=$("rqStart").value||iso(min);calc()})});
